@@ -1,0 +1,14 @@
+Backport https://github.com/josdejong/workerpool/pull/616 until the locked workerpool includes it.
+
+--- a/node_modules/workerpool/src/worker.js
++++ b/node_modules/workerpool/src/worker.js
+@@ -51,5 +51,8 @@
+ };
+
+-if (typeof self !== 'undefined' && typeof postMessage === 'function' && typeof addEventListener === 'function') {
++// Bun also exposes Web Worker globals in worker threads and forked processes.
++var hasWebWorkerGlobals = typeof self !== 'undefined' &&
++  typeof postMessage === 'function' && typeof addEventListener === 'function';
++if (hasWebWorkerGlobals && require('./environment').platform === 'browser') {
+   // worker in the browser
+   worker.on = function (event, callback) {
