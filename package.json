@@ -1,15 +1,15 @@
 {
   "name": "latex-workshop",
-  "displayName": "LaTeX Workshop",
+  "displayName": "LaTeX Workshop (RSCode)",
   "description": "Boost LaTeX typesetting efficiency with preview, compile, autocomplete, colorize, and more.",
   "icon": "icons/icon.png",
   "version": "10.21.1",
-  "publisher": "James-Yu",
+  "publisher": "jonasrohw",
   "license": "MIT",
-  "homepage": "https://github.com/James-Yu/LaTeX-Workshop",
+  "homepage": "https://github.com/jonasrohw/LaTeX-Workshop",
   "repository": {
     "type": "git",
-    "url": "https://github.com/James-Yu/LaTeX-Workshop.git"
+    "url": "https://github.com/jonasrohw/LaTeX-Workshop.git"
   },
   "engines": {
     "vscode": "^1.114.0"
@@ -3042,6 +3042,7 @@
     ]
   },
   "scripts": {
+    "postinstall": "git apply -q --reverse --check dev/workerpool-bun.patch || git apply dev/workerpool-bun.patch",
     "clean": "rimraf out/ .eslintcache",
     "compile": "tsc -p tsconfig.json && tsc -p viewer/tsconfig.json",
     "coverage": "c8 --check-coverage --src out/src/ npm run test",
